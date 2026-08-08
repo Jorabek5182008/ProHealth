@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProHealth AI — AI-Powered Healthcare, Before You Leave Home</title>
+<meta name="description" content="Describe your symptoms. ProHealth's AI recommends the right specialist, books your appointment, and tracks your queue live — no waiting in hospital lines.">
+<meta name="theme-color" content="#2563EB">
+<meta property="og:title" content="ProHealth AI — AI-Powered Healthcare">
+<meta property="og:description" content="Describe your symptoms. Our AI recommends the right specialist, books your appointment, and tracks your queue live.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563EB'/%3E%3Cstop offset='1' stop-color='%2310B981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='6' fill='url(%23g)'/%3E%3Cpath d='M12 19s-6-3.7-8-7.5C2.3 8.3 3.7 5 7 5c1.7 0 3 1 4 2.2L12 8.3l1-1.1c1-1.2 2.3-2.2 4-2.2 3.3 0 4.7 3.3 3 6.5-2 3.8-8 7.5-8 7.5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS
+============================================================ */
+:root{
+  --white:#FFFFFF;
+  --blue:#2563EB;
+  --blue-deep:#1D4ED8;
+  --sky:#60A5FA;
+  --sky-pale:#DBEAFE;
+  --fog:#F8FAFC;
+  --emerald:#10B981;
+  --emerald-deep:#059669;
+  --ink:#0B1526;
+  --ink-soft:#43526B;
+  --ink-faint:#8492A6;
+  --line:#E6ECF5;
+  --glass:rgba(255,255,255,0.62);
+  --glass-border:rgba(255,255,255,0.85);
+  --shadow-sm:0 2px 10px rgba(15,35,80,0.06);
+  --shadow-md:0 12px 32px rgba(15,35,80,0.10);
+  --shadow-lg:0 24px 64px rgba(15,35,80,0.14);
+  --shadow-blue:0 16px 40px rgba(37,99,235,0.28);
+  --r-sm:14px;
+  --r-md:22px;
+  --r-lg:32px;
+  --r-xl:44px;
+  --display: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  --body: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  --ease: cubic-bezier(.16,.84,.44,1);
+  color-scheme:light;
+  transition:background .4s ease;
+}
+
+body.dark{
+  --white:#0B1526;
+  --ink:#F1F5F9;
+  --ink-soft:#B8C4D9;
+  --ink-faint:#7C8AA3;
+  --fog:#0F1C33;
+  --line:#22314E;
+  --glass:rgba(20,32,56,0.58);
+  --glass-border:rgba(255,255,255,0.08);
+  --sky-pale:rgba(96,165,250,0.14);
+  color-scheme:dark;
+}
+body.dark{background:#0B1526;}
+body.dark .hero{background:
+    radial-gradient(1100px 620px at 82% -10%, rgba(96,165,250,.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(16,185,129,.10), transparent 55%),
+    linear-gradient(180deg, #0B1526 0%, #0E1C33 55%, #0B1526 100%);
+}
+body.dark .doc-card, body.dark .hosp-card, body.dark .queue-panel, body.dark .q-stat{background:#111F3A; border-color:var(--line);}
+body.dark .doc-photo{background:linear-gradient(135deg,#152848,#0F1C33) !important;}
+body.dark .nav-inner{background:rgba(15,28,51,.7);}
+body.dark .nav.scrolled .nav-inner{background:rgba(15,28,51,.9);}
+body.dark .stat-strip{background:#060B16;}
+body.dark .btn-ghost{background:rgba(255,255,255,.06); color:#F1F5F9;}
+body.dark .phone-screen, body.dark .mini-screen{background:linear-gradient(180deg,#0F1C33,#0B1526);}
+body.dark .phone-doc, body.dark .phone-search{background:#152848; color:#F1F5F9;}
+body.dark .qr-box{background:#F1F5F9;}
+body.dark .totop{background:#F1F5F9; color:#0B1526;}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+}
+body{
+  font-family:var(--body);
+  color:var(--ink);
+  background:var(--white);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  line-height:1.5;
+}
+img,svg{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{font-family:inherit;border:none;background:none;cursor:pointer;}
+:focus-visible{outline:3px solid var(--blue); outline-offset:3px; border-radius:8px;}
+
+.wrap{max-width:1240px; margin:0 auto; padding:0 32px;}
+@media(max-width:640px){.wrap{padding:0 20px;}}
+
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--blue); background:var(--sky-pale); padding:7px 14px 7px 12px; border-radius:100px;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--emerald); box-shadow:0 0 0 3px rgba(16,185,129,.18);}
+
+h1,h2,h3,h4{font-family:var(--display); font-weight:800; letter-spacing:-0.03em; color:var(--ink);}
+.section-head{max-width:640px; margin:0 auto 56px; text-align:center;}
+.section-head h2{font-size:clamp(30px,4vw,44px); line-height:1.12;}
+.section-head p{margin-top:16px; font-size:17px; color:var(--ink-soft); line-height:1.6;}
+.section-pad{padding:120px 0;}
+@media(max-width:900px){.section-pad{padding:80px 0;} .section-head{margin-bottom:40px;}}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  font-weight:700; font-size:15px; padding:15px 26px; border-radius:100px;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .3s;
+  white-space:nowrap; cursor:pointer;
+}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--blue-deep)); color:#fff; box-shadow:var(--shadow-blue);}
+.btn-primary:hover{transform:translateY(-3px) scale(1.015); box-shadow:0 22px 48px rgba(37,99,235,.38);}
+.btn-ghost{background:var(--glass); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1.5px solid var(--glass-border); color:var(--ink); box-shadow:var(--shadow-sm);}
+.btn-ghost:hover{transform:translateY(-3px); box-shadow:var(--shadow-md);}
+.btn-dark{background:var(--ink); color:#fff;}
+.btn-dark:hover{transform:translateY(-3px); box-shadow:0 20px 40px rgba(11,21,38,.3);}
+
+/* reveal-on-scroll */
+.reveal{opacity:0; transform:translateY(28px); transition:opacity .9s var(--ease), transform .9s var(--ease);}
+.reveal.in{opacity:1; transform:translateY(0);}
+.reveal-stagger > * {opacity:0; transform:translateY(24px); transition:opacity .7s var(--ease), transform .7s var(--ease);}
+.reveal-stagger.in > *{opacity:1; transform:translateY(0);}
+.reveal-stagger.in > *:nth-child(1){transition-delay:.02s;}
+.reveal-stagger.in > *:nth-child(2){transition-delay:.10s;}
+.reveal-stagger.in > *:nth-child(3){transition-delay:.18s;}
+.reveal-stagger.in > *:nth-child(4){transition-delay:.26s;}
+.reveal-stagger.in > *:nth-child(5){transition-delay:.34s;}
+.reveal-stagger.in > *:nth-child(6){transition-delay:.42s;}
+
+/* ============================================================
+   NAV
+============================================================ */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  padding:18px 0;
+}
+.nav-inner{
+  max-width:1240px; margin:0 auto; padding:10px 14px 10px 22px;
+  display:flex; align-items:center; justify-content:space-between;
+  background:var(--glass); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--glass-border); border-radius:100px; box-shadow:var(--shadow-sm);
+  transition:box-shadow .3s, background .3s;
+}
+.nav.scrolled .nav-inner{box-shadow:var(--shadow-md); background:rgba(255,255,255,.86);}
+.logo{display:flex; align-items:center; gap:9px; font-family:var(--display); font-weight:800; font-size:17px;}
+.logo-mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--emerald)); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;}
+.logo-mark svg{width:18px;height:18px;}
+.nav-links{display:flex; gap:6px; align-items:center;}
+.nav-links a{
+  font-size:14.5px; font-weight:600; color:var(--ink-soft); padding:9px 15px; border-radius:100px;
+  transition:color .25s, background .25s;
+  position:relative;
+}
+.nav-links a:hover{color:var(--blue); background:var(--sky-pale);}
+.nav-cta{display:flex; gap:10px; align-items:center;}
+.nav-cta .btn{padding:11px 20px; font-size:13.5px;}
+.theme-toggle{
+  width:38px;height:38px;border-radius:50%; background:var(--fog); border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0;
+  transition:transform .4s var(--ease), background .3s;
+}
+.theme-toggle:hover{transform:rotate(20deg);}
+.skip-link{position:absolute; left:-999px; top:0; background:var(--blue); color:#fff; padding:12px 18px; border-radius:0 0 10px 0; z-index:999; font-weight:700; font-size:14px;}
+.skip-link:focus{left:0;}
+@media(max-width:900px){.nav-links{display:none;}}
+
+/* ============================================================
+   HERO
+============================================================ */
+.hero{
+  position:relative; padding:172px 0 100px; overflow:hidden;
+  background:
+    radial-gradient(1100px 620px at 82% -10%, rgba(96,165,250,.35), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(16,185,129,.14), transparent 55%),
+    linear-gradient(180deg, var(--fog) 0%, #EEF3FA 55%, var(--white) 100%);
+}
+.hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:60px; align-items:center;}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr; text-align:center;}}
+.hero-copy h1{font-size:clamp(36px,5vw,60px); line-height:1.05; margin:22px 0 20px;}
+.hero-copy h1 .accent{background:linear-gradient(100deg,var(--blue),var(--emerald)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.hero-copy p{font-size:18px; color:var(--ink-soft); max-width:520px; line-height:1.7;}
+@media(max-width:980px){.hero-copy p{margin:0 auto;}}
+.hero-list{margin-top:6px; display:flex; flex-direction:column; gap:10px;}
+.hero-list li{display:flex; align-items:center; gap:10px; font-size:15.5px; color:var(--ink-soft); font-weight:500;}
+@media(max-width:980px){.hero-list li{justify-content:center;}}
+.hero-list .tick{width:20px;height:20px;border-radius:50%; background:var(--sky-pale); color:var(--blue); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.hero-actions{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+@media(max-width:980px){.hero-actions{justify-content:center;}}
+.hero-trust{margin-top:40px; display:flex; align-items:center; gap:18px; color:var(--ink-faint); font-size:13.5px; font-weight:600;}
+@media(max-width:980px){.hero-trust{justify-content:center;}}
+.hero-trust .avatars{display:flex;}
+.hero-trust .avatars span{width:30px;height:30px;border-radius:50%; border:2.5px solid #fff; margin-left:-9px; background:linear-gradient(135deg,var(--sky),var(--blue));}
+.hero-trust .avatars span:first-child{margin-left:0;}
+
+/* Phone mockup */
+.hero-visual{position:relative; display:flex; justify-content:center; perspective:1400px;}
+.phone{
+  width:min(300px,78vw); height:min(610px,159vw); border-radius:46px; background:linear-gradient(160deg,#101826,#1c2740);
+  padding:12px; box-shadow:0 50px 90px -20px rgba(15,35,80,.45), 0 0 0 1px rgba(255,255,255,.06);
+  position:relative; animation:float 6s ease-in-out infinite; transform:rotate(3deg);
+}
+.phone-screen{
+  width:100%; height:100%; border-radius:36px; overflow:hidden; position:relative;
+  background:linear-gradient(180deg,#F8FBFF,#EFF6FF);
+}
+.phone-notch{position:absolute; top:0; left:50%; transform:translateX(-50%); width:120px; height:26px; background:#101826; border-radius:0 0 16px 16px; z-index:5;}
+.phone-status{display:flex; justify-content:space-between; padding:38px 22px 6px; font-family:var(--mono); font-size:11px; font-weight:600; color:var(--ink);}
+.phone-app-header{padding:8px 20px 14px;}
+.phone-app-header .hi{font-size:12px; color:var(--ink-faint); font-weight:600;}
+.phone-app-header .name{font-size:19px; font-weight:800; font-family:var(--display); margin-top:2px;}
+.phone-search{margin:0 20px 16px; background:#fff; border-radius:16px; padding:12px 14px; display:flex; align-items:center; gap:10px; box-shadow:var(--shadow-sm); font-size:12.5px; color:var(--ink-faint); font-weight:500;}
+.phone-ai-card{margin:0 20px 14px; background:linear-gradient(135deg,var(--blue),#3B82F6); border-radius:20px; padding:16px; color:#fff; position:relative; overflow:hidden; box-shadow:0 12px 28px rgba(37,99,235,.35);}
+.phone-ai-card::after{content:'';position:absolute; width:120px;height:120px; background:rgba(255,255,255,.14); border-radius:50%; top:-50px; right:-40px;}
+.phone-ai-card .tag{font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; opacity:.85;}
+.phone-ai-card .q{font-size:13.5px; font-weight:700; margin-top:6px; line-height:1.4;}
+.phone-pulseline{margin-top:10px; height:22px;}
+.phone-cards{padding:0 20px; display:flex; flex-direction:column; gap:10px;}
+.phone-doc{background:#fff; border-radius:16px; padding:11px; display:flex; gap:10px; align-items:center; box-shadow:var(--shadow-sm);}
+.phone-doc .ava{width:38px;height:38px;border-radius:12px; background:linear-gradient(135deg,var(--emerald),#34D399); flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:13px; font-family:var(--display);}
+.phone-doc .meta b{display:block; font-size:12.5px; font-weight:700;}
+.phone-doc .meta span{font-size:10.5px; color:var(--ink-faint); font-weight:600;}
+.phone-navbar{position:absolute; bottom:14px; left:20px; right:20px; background:#fff; border-radius:20px; box-shadow:0 8px 22px rgba(15,35,80,.14); display:flex; justify-content:space-around; padding:12px 8px;}
+.phone-navbar span{width:18px;height:18px;border-radius:6px; background:var(--line);}
+.phone-navbar span.active{background:var(--blue);}
+.float-chip{
+  position:absolute; background:#fff; border-radius:18px; padding:12px 16px; box-shadow:var(--shadow-lg);
+  display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; animation:float 5.5s ease-in-out infinite;
+}
+.chip-queue{top:6%; left:-6%; animation-delay:.3s;}
+.chip-queue .n{font-family:var(--mono); font-size:18px; color:var(--emerald);}
+.chip-book{bottom:14%; right:-8%; animation-delay:.9s;}
+.chip-book .ico{width:32px;height:32px; border-radius:10px; background:var(--sky-pale); color:var(--blue); display:flex; align-items:center; justify-content:center;}
+@keyframes float{0%,100%{transform:translateY(0) rotate(3deg);}50%{transform:translateY(-16px) rotate(1deg);}}
+@media(max-width:980px){.hero-visual{margin-top:20px;} .float-chip{display:none;}}
+
+/* ECG / pulse line signature element */
+.pulse-svg path{
+  stroke-dasharray:340; stroke-dashoffset:340;
+  animation:draw 2.6s var(--ease) infinite;
+}
+@keyframes draw{
+  0%{stroke-dashoffset:340;}
+  55%{stroke-dashoffset:0;}
+  100%{stroke-dashoffset:0; opacity:0;}
+}
+
+/* ============================================================
+   MARQUEE / stat strip
+============================================================ */
+.stat-strip{background:var(--ink); padding:0;}
+.stat-strip .wrap{display:grid; grid-template-columns:repeat(4,1fr); gap:0;}
+.stat-cell{padding:44px 20px; text-align:center; border-right:1px solid rgba(255,255,255,.08);}
+.stat-cell:last-child{border-right:none;}
+.stat-cell .num{font-family:var(--mono); font-weight:700; font-size:clamp(28px,3.4vw,40px); color:#fff; letter-spacing:-0.01em;}
+.stat-cell .lbl{margin-top:6px; font-size:13px; color:rgba(255,255,255,.55); font-weight:600; letter-spacing:.02em;}
+@media(max-width:700px){.stat-strip .wrap{grid-template-columns:repeat(2,1fr);} .stat-cell{border-bottom:1px solid rgba(255,255,255,.08);}}
+
+/* ============================================================
+   FEATURES
+============================================================ */
+.feat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+@media(max-width:980px){.feat-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.feat-grid{grid-template-columns:1fr;}}
+.feat-card{
+  background:var(--glass); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--glass-border); border-radius:var(--r-lg); padding:30px 26px;
+  box-shadow:var(--shadow-sm); transition:transform .45s var(--ease), box-shadow .45s var(--ease), border-color .3s;
+  position:relative; overflow:hidden;
+}
+.feat-card::before{
+  content:''; position:absolute; inset:0; opacity:0; transition:opacity .4s;
+  background:radial-gradient(220px 140px at 20% 0%, rgba(37,99,235,.10), transparent 70%);
+}
+.feat-card:hover{transform:translateY(-8px); box-shadow:var(--shadow-lg); border-color:rgba(37,99,235,.3);}
+.feat-card:hover::before{opacity:1;}
+.feat-ico{width:52px;height:52px;border-radius:16px; display:flex; align-items:center; justify-content:center; margin-bottom:20px; box-shadow:var(--shadow-sm);}
+.feat-ico svg{width:26px;height:26px;}
+.feat-ico.b1{background:linear-gradient(135deg,var(--blue),#3B82F6); color:#fff;}
+.feat-ico.b2{background:linear-gradient(135deg,var(--emerald),#34D399); color:#fff;}
+.feat-ico.b3{background:linear-gradient(135deg,var(--sky),#93C5FD); color:#fff;}
+.feat-ico.b4{background:linear-gradient(135deg,#0B1526,#33415C); color:#fff;}
+.feat-card h3{font-size:18.5px; margin-bottom:8px;}
+.feat-card p{font-size:14.5px; color:var(--ink-soft); line-height:1.6;}
+
+/* ============================================================
+   HOW IT WORKS — pulse timeline (signature element)
+============================================================ */
+.timeline-wrap{position:relative; padding-top:20px;}
+.timeline-track{position:relative; overflow-x:auto; padding-bottom:14px; scrollbar-width:thin;}
+.timeline{display:flex; gap:0; min-width:920px; position:relative;}
+.timeline::before{
+  content:''; position:absolute; top:27px; left:0; right:0; height:2px;
+  background:repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px);
+}
+.tl-step{flex:1; display:flex; flex-direction:column; align-items:center; text-align:center; padding:0 10px; position:relative;}
+.tl-dot{
+  width:56px;height:56px;border-radius:50%; background:#fff; border:2px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:700; font-size:15px; color:var(--ink-faint);
+  position:relative; z-index:2; transition:all .4s var(--ease); margin-bottom:18px;
+}
+.tl-step.on .tl-dot{border-color:var(--blue); color:var(--blue); box-shadow:0 0 0 6px var(--sky-pale); background:#fff;}
+.tl-step h4{font-size:14px; font-weight:700; margin-bottom:6px;}
+.tl-step p{font-size:12.5px; color:var(--ink-faint); max-width:150px; line-height:1.5;}
+
+/* ============================================================
+   AI CHAT SECTION
+============================================================ */
+.ai-section{
+  background:linear-gradient(165deg,#0B1526 0%, #142544 55%, #0B1526 100%);
+  border-radius:var(--r-xl); padding:72px 56px; position:relative; overflow:hidden;
+}
+.ai-section::before{
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(600px 400px at 90% 10%, rgba(96,165,250,.18), transparent 60%),
+             radial-gradient(500px 350px at 5% 90%, rgba(16,185,129,.14), transparent 60%);
+}
+@media(max-width:700px){.ai-section{padding:48px 24px;}}
+.ai-grid{display:grid; grid-template-columns:.95fr 1.05fr; gap:56px; align-items:center; position:relative; z-index:1;}
+@media(max-width:940px){.ai-grid{grid-template-columns:1fr;}}
+.ai-copy .eyebrow{background:rgba(96,165,250,.16); color:var(--sky);}
+.ai-copy h2{color:#fff; font-size:clamp(28px,3.6vw,38px); margin:18px 0 16px; line-height:1.18;}
+.ai-copy p{color:rgba(255,255,255,.62); font-size:16px; line-height:1.7; max-width:440px;}
+.ai-copy .btn{margin-top:28px;}
+.chat-card{
+  background:rgba(255,255,255,.06); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--r-lg); padding:22px; box-shadow:0 30px 70px rgba(0,0,0,.35);
+}
+.chat-head{display:flex; align-items:center; gap:10px; padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,.1); margin-bottom:16px;}
+.chat-head .dotpulse{width:9px;height:9px;border-radius:50%; background:var(--emerald); box-shadow:0 0 0 4px rgba(16,185,129,.25); animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.chat-head span{color:rgba(255,255,255,.8); font-size:13px; font-weight:600; flex:1;}
+.chat-reset{color:rgba(255,255,255,.45); font-size:12px; font-weight:600; padding:6px 10px; border-radius:100px; transition:color .25s, background .25s;}
+.chat-reset:hover{color:#fff; background:rgba(255,255,255,.08);}
+.chat-body{max-height:360px; overflow-y:auto; scrollbar-width:thin; padding-right:4px;}
+.chat-body::-webkit-scrollbar{width:5px;}
+.chat-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15); border-radius:10px;}
+.msg{display:flex; gap:10px; margin-bottom:16px; opacity:0; transform:translateY(10px); animation:msgIn .6s var(--ease) forwards;}
+.msg:nth-child(1){animation-delay:.2s;} .msg:nth-child(2){animation-delay:.8s;} .msg:nth-child(3){animation-delay:1.4s;}
+@keyframes msgIn{to{opacity:1; transform:translateY(0);}}
+.msg .ava{width:30px;height:30px;border-radius:9px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:14px;}
+.msg.ai .ava{background:linear-gradient(135deg,var(--blue),var(--sky));}
+.msg.user{flex-direction:row-reverse;}
+.msg.user .ava{background:linear-gradient(135deg,#334155,#1E293B);}
+.bubble{background:rgba(255,255,255,.92); color:var(--ink); padding:12px 15px; border-radius:16px; font-size:13.5px; line-height:1.55; max-width:320px; box-shadow:var(--shadow-sm);}
+.msg.user .bubble{background:var(--blue); color:#fff;}
+.rec-cards{display:flex; gap:9px; flex-wrap:wrap; margin-top:6px;}
+.rec-chip{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:#fff; font-size:12px; font-weight:600; padding:9px 13px; border-radius:100px; display:flex; align-items:center; gap:7px; cursor:pointer; transition:background .25s, transform .25s;}
+.rec-chip:hover{background:rgba(255,255,255,.16); transform:translateY(-2px);}
+.rec-chip .dot2{width:6px;height:6px;border-radius:50%; background:var(--emerald);}
+.msg.urgent .bubble{background:#FEF2F2; color:#991B1B; border:1px solid #FCA5A5; font-weight:600;}
+.msg.urgent .ava{background:linear-gradient(135deg,#EF4444,#F87171) !important;}
+.typing-dots{display:flex; gap:4px; align-items:center; padding:4px 2px;}
+.typing-dots span{width:6px;height:6px;border-radius:50%; background:var(--ink-faint); animation:typingBounce 1.2s infinite;}
+.typing-dots span:nth-child(2){animation-delay:.15s;}
+.typing-dots span:nth-child(3){animation-delay:.3s;}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0); opacity:.5;}30%{transform:translateY(-4px); opacity:1;}}
+.chat-suggestions{display:flex; gap:7px; flex-wrap:wrap; margin-top:14px;}
+.sugg-chip{background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); color:rgba(255,255,255,.7); font-size:11.5px; font-weight:600; padding:8px 12px; border-radius:100px; transition:all .25s;}
+.sugg-chip:hover{background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.25);}
+.chat-input{margin-top:14px; display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:100px; padding:8px 8px 8px 16px; transition:border-color .25s;}
+.chat-input:focus-within{border-color:var(--sky);}
+.chat-input input{flex:1; background:none; border:none; color:#fff; font-size:13px; font-family:var(--body);}
+.chat-input input::placeholder{color:rgba(255,255,255,.35);}
+.chat-input input:focus{outline:none;}
+.chat-input button{width:34px;height:34px;border-radius:50%; background:var(--blue); color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background .25s, transform .25s;}
+.chat-input button:hover{background:var(--blue-deep); transform:scale(1.06);}
+.chat-input button:disabled{opacity:.4; cursor:not-allowed; transform:none;}
+
+/* ============================================================
+   SPECIALISTS
+============================================================ */
+.doc-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+@media(max-width:980px){.doc-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.doc-grid{grid-template-columns:1fr;}}
+.doc-card{
+  background:#fff; border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden;
+  box-shadow:var(--shadow-sm); transition:transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.doc-card:hover{transform:translateY(-8px); box-shadow:var(--shadow-lg);}
+.doc-photo{
+  height:150px; position:relative; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,var(--sky-pale),#EFF6FF);
+}
+.doc-photo .mono{width:72px;height:72px;border-radius:22px; display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:800; font-size:24px; color:#fff; box-shadow:var(--shadow-md);}
+.doc-photo .rate{position:absolute; top:12px; right:12px; background:rgba(255,255,255,.9); backdrop-filter:blur(6px); border-radius:100px; padding:5px 10px; font-size:12px; font-weight:700; display:flex; align-items:center; gap:4px;}
+.doc-body{padding:18px 18px 20px;}
+.doc-body h4{font-size:16px; font-weight:800; font-family:var(--display);}
+.doc-body .spec{font-size:12.5px; color:var(--blue); font-weight:600; margin-top:2px;}
+.doc-meta{display:flex; flex-direction:column; gap:5px; margin:12px 0 14px; font-size:12.5px; color:var(--ink-faint); font-weight:500;}
+.doc-meta span{display:flex; align-items:center; gap:6px;}
+.doc-fee{font-family:var(--mono); font-weight:700; font-size:14px; color:var(--ink); margin-bottom:12px;}
+.doc-fee small{font-family:var(--body); font-weight:500; color:var(--ink-faint); font-size:11.5px;}
+.doc-btn{width:100%; padding:11px; border-radius:100px; background:var(--fog); color:var(--blue); font-weight:700; font-size:13px; transition:background .3s, color .3s;}
+.doc-card:hover .doc-btn{background:var(--blue); color:#fff;}
+
+/* ============================================================
+   HOSPITALS
+============================================================ */
+.hosp-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+@media(max-width:980px){.hosp-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:640px){.hosp-grid{grid-template-columns:1fr;}}
+.hosp-card{border-radius:var(--r-lg); overflow:hidden; border:1px solid var(--line); background:#fff; box-shadow:var(--shadow-sm); transition:transform .4s var(--ease), box-shadow .4s var(--ease);}
+.hosp-card:hover{transform:translateY(-6px); box-shadow:var(--shadow-lg);}
+.hosp-top{height:130px; position:relative; background:linear-gradient(135deg,#0B1526,#1E3A5F); display:flex; align-items:flex-end; padding:16px;}
+.hosp-top svg{position:absolute; top:16px; left:16px; width:34px;height:34px; color:rgba(255,255,255,.9);}
+.hosp-top .badge{background:rgba(16,185,129,.9); color:#fff; font-size:11px; font-weight:700; padding:5px 10px; border-radius:100px; display:flex; align-items:center; gap:5px;}
+.hosp-body{padding:18px;}
+.hosp-body h4{font-size:16.5px; margin-bottom:4px;}
+.hosp-body .dist{font-size:12.5px; color:var(--ink-faint); font-weight:600; margin-bottom:12px;}
+.hosp-tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;}
+.hosp-tags span{font-size:11px; font-weight:600; background:var(--fog); color:var(--ink-soft); padding:5px 9px; border-radius:8px;}
+.hosp-row{display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid var(--line);}
+.hosp-row .rate{font-size:13px; font-weight:700; display:flex; align-items:center; gap:4px;}
+.hosp-row .map{font-size:12.5px; font-weight:700; color:var(--blue); display:flex; align-items:center; gap:4px;}
+
+/* ============================================================
+   QUEUE DASHBOARD
+============================================================ */
+.queue-panel{
+  background:linear-gradient(150deg,#fff,#F5F9FF); border:1px solid var(--line); border-radius:var(--r-xl);
+  padding:44px; box-shadow:var(--shadow-lg); display:grid; grid-template-columns:1.1fr 1fr; gap:44px; align-items:center;
+}
+@media(max-width:900px){.queue-panel{grid-template-columns:1fr; padding:28px;}}
+.q-stat-row{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:22px;}
+.q-stat{background:#fff; border:1px solid var(--line); border-radius:var(--r-md); padding:18px;}
+.q-stat .lbl{font-size:12px; font-weight:600; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.05em;}
+.q-stat .val{font-family:var(--mono); font-weight:700; font-size:26px; margin-top:6px;}
+.q-stat .val.green{color:var(--emerald);}
+.q-bar-track{height:12px; background:var(--line); border-radius:100px; overflow:hidden; margin:6px 0 8px;}
+.q-bar-fill{height:100%; width:0%; border-radius:100px; background:linear-gradient(90deg,var(--blue),var(--emerald)); transition:width 1.8s var(--ease);}
+.q-bar-labels{display:flex; justify-content:space-between; font-size:12px; color:var(--ink-faint); font-weight:600;}
+.q-number-card{
+  background:linear-gradient(150deg,var(--ink),#1E3A5F); border-radius:var(--r-lg); padding:36px; color:#fff;
+  text-align:center; position:relative; overflow:hidden;
+}
+.q-number-card::before{content:''; position:absolute; inset:0; background:radial-gradient(240px 180px at 80% 0%, rgba(96,165,250,.25), transparent 70%);}
+.q-number-card .tag{font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--sky); position:relative;}
+.q-number-card .big{font-family:var(--mono); font-weight:700; font-size:64px; margin:10px 0; position:relative; line-height:1;}
+.q-number-card .sub{font-size:13px; color:rgba(255,255,255,.6); position:relative;}
+.q-live{display:inline-flex; align-items:center; gap:6px; margin-top:16px; background:rgba(16,185,129,.16); color:var(--emerald); font-size:11.5px; font-weight:700; padding:6px 12px; border-radius:100px; position:relative;}
+.q-live .dotpulse{width:7px;height:7px;border-radius:50%; background:var(--emerald); animation:pulse 1.6s infinite;}
+
+/* ============================================================
+   MOBILE APP SHOWCASE
+============================================================ */
+.app-showcase{overflow-x:auto; padding:20px 4px 30px; scrollbar-width:thin;}
+.app-track{display:flex; gap:26px; min-width:max-content;}
+.mini-phone{width:200px; height:410px; border-radius:32px; background:linear-gradient(160deg,#101826,#1c2740); padding:9px; box-shadow:var(--shadow-lg); flex-shrink:0;}
+.mini-screen{width:100%; height:100%; border-radius:24px; overflow:hidden; background:linear-gradient(180deg,#F8FBFF,#EFF6FF); position:relative; display:flex; flex-direction:column;}
+.mini-label{position:absolute; bottom:-34px; left:0; right:0; text-align:center; font-size:13px; font-weight:700; color:var(--ink);}
+.mini-phone-wrap{position:relative; padding-bottom:34px;}
+.mini-tophead{padding:20px 14px 10px; font-size:11px; font-weight:700; color:var(--ink-faint);}
+.mini-fill{flex:1; margin:0 12px 12px; border-radius:14px;}
+.ms-login{background:linear-gradient(160deg,var(--blue),#1E3A5F); display:flex; flex-direction:column; justify-content:center; align-items:center; gap:10px; color:#fff;}
+.ms-login .logoc{width:44px;height:44px;border-radius:14px; background:rgba(255,255,255,.16); display:flex; align-items:center; justify-content:center;}
+.ms-login .field{width:80%; background:rgba(255,255,255,.14); border-radius:10px; padding:9px; font-size:10px; text-align:center;}
+.ms-ai{background:#fff; padding:10px;}
+.ms-ai .b{background:var(--fog); border-radius:10px; padding:8px 10px; font-size:9.5px; margin-bottom:8px; max-width:80%;}
+.ms-ai .b.u{background:var(--blue); color:#fff; margin-left:auto;}
+.ms-doclist .card{background:#fff; box-shadow:var(--shadow-sm); border-radius:10px; padding:8px; display:flex; gap:8px; align-items:center; margin-bottom:8px;}
+.ms-doclist .card .a{width:26px;height:26px;border-radius:8px; background:var(--emerald); flex-shrink:0;}
+.ms-doclist .card .l{flex:1;} .ms-doclist .card .l .l1{height:6px; width:60%; background:var(--line); border-radius:4px; margin-bottom:5px;} .ms-doclist .card .l .l2{height:5px; width:40%; background:var(--line); border-radius:4px;}
+.ms-book{background:#fff; padding:4px;}
+.ms-book .cal{display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:10px;}
+.ms-book .cal span{aspect-ratio:1; background:var(--fog); border-radius:6px;}
+.ms-book .cal span.sel{background:var(--blue);}
+.ms-book .slot{background:var(--fog); border-radius:8px; padding:8px; font-size:9px; margin-bottom:6px; text-align:center; font-weight:700;}
+.ms-book .slot.sel{background:var(--sky-pale); color:var(--blue); border:1px solid var(--blue);}
+.ms-hosp{background:#fff; padding:0;}
+.ms-hosp .top{height:70px; background:linear-gradient(135deg,var(--ink),#1E3A5F);}
+.ms-hosp .card{margin:10px; background:var(--fog); border-radius:10px; padding:10px; font-size:9px; font-weight:700;}
+.ms-queue{background:linear-gradient(160deg,var(--ink),#1E3A5F); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; gap:8px;}
+.ms-queue .qn{font-family:var(--mono); font-size:32px; font-weight:700;}
+.ms-queue .ql{font-size:9px; color:rgba(255,255,255,.55); font-weight:700; text-transform:uppercase; letter-spacing:.06em;}
+.ms-profile{background:#fff; display:flex; flex-direction:column; align-items:center; padding-top:24px; gap:8px;}
+.ms-profile .pav{width:48px;height:48px;border-radius:16px; background:linear-gradient(135deg,var(--blue),var(--sky));}
+.ms-profile .pl{height:6px; width:70%; background:var(--line); border-radius:4px;}
+.ms-profile .pl.s{width:45%;}
+.ms-profile .row{width:82%; background:var(--fog); border-radius:10px; padding:10px; margin-top:6px; font-size:8.5px; font-weight:700; color:var(--ink-faint);}
+
+/* ============================================================
+   TESTIMONIALS
+============================================================ */
+.testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+@media(max-width:900px){.testi-grid{grid-template-columns:1fr;}}
+.testi-card{
+  background:var(--glass); backdrop-filter:blur(16px); border:1px solid var(--glass-border);
+  border-radius:var(--r-lg); padding:28px; box-shadow:var(--shadow-sm);
+}
+.testi-stars{color:#F59E0B; font-size:15px; letter-spacing:2px; margin-bottom:14px;}
+.testi-card p{font-size:14.5px; color:var(--ink-soft); line-height:1.7; margin-bottom:20px;}
+.testi-who{display:flex; align-items:center; gap:11px;}
+.testi-who .ava{width:38px;height:38px;border-radius:12px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:13px; font-family:var(--display);}
+.testi-who b{font-size:13.5px; display:block;}
+.testi-who span{font-size:12px; color:var(--ink-faint);}
+
+/* ============================================================
+   DOWNLOAD CTA
+============================================================ */
+.dl-panel{
+  background:linear-gradient(135deg,var(--blue) 0%, var(--blue-deep) 55%, #14265A 100%);
+  border-radius:var(--r-xl); padding:64px 56px; color:#fff; position:relative; overflow:hidden;
+  display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center;
+}
+.dl-panel::before{content:''; position:absolute; inset:0; background:radial-gradient(500px 300px at 90% 100%, rgba(16,185,129,.3), transparent 60%);}
+@media(max-width:900px){.dl-panel{grid-template-columns:1fr; padding:44px 28px; text-align:center;}}
+.dl-copy h2{color:#fff; font-size:clamp(26px,3.4vw,36px); margin-bottom:14px; line-height:1.2;}
+.dl-copy p{color:rgba(255,255,255,.75); font-size:15.5px; max-width:420px;}
+@media(max-width:900px){.dl-copy p{margin:0 auto;}}
+.dl-btns{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap;}
+@media(max-width:900px){.dl-btns{justify-content:center;}}
+.store-btn{display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.25); backdrop-filter:blur(10px); padding:11px 18px; border-radius:14px; transition:background .3s, transform .3s;}
+.store-btn:hover{background:rgba(255,255,255,.18); transform:translateY(-3px);}
+.store-btn .txt small{display:block; font-size:9.5px; color:rgba(255,255,255,.6);}
+.store-btn .txt b{font-size:14.5px;}
+.qr-box{background:#fff; border-radius:20px; padding:18px; width:150px; margin:0 auto; box-shadow:var(--shadow-lg);}
+.qr-box .cap{text-align:center; font-size:11px; font-weight:700; color:var(--ink-soft); margin-top:8px;}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer{background:#0B1526; color:rgba(255,255,255,.6); padding:72px 0 30px;}
+.foot-grid{display:grid; grid-template-columns:1.4fr repeat(4,1fr); gap:36px; padding-bottom:48px; border-bottom:1px solid rgba(255,255,255,.08);}
+@media(max-width:800px){.foot-grid{grid-template-columns:1fr 1fr;}}
+.foot-brand .logo{color:#fff;}
+.foot-brand p{margin-top:14px; font-size:13.5px; line-height:1.7; max-width:260px; color:rgba(255,255,255,.5);}
+.foot-social{display:flex; gap:10px; margin-top:20px;}
+.foot-social a{width:36px;height:36px;border-radius:10px; background:rgba(255,255,255,.06); display:flex; align-items:center; justify-content:center; transition:background .3s;}
+.foot-social a:hover{background:var(--blue);}
+.foot-col h5{color:#fff; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin-bottom:16px;}
+.foot-col a{display:block; font-size:13.5px; color:rgba(255,255,255,.55); margin-bottom:11px; transition:color .25s;}
+.foot-col a:hover{color:#fff;}
+.foot-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:26px; font-size:12.5px; color:rgba(255,255,255,.4); flex-wrap:wrap; gap:10px;}
+
+/* scroll to top */
+.totop{position:fixed; bottom:26px; right:26px; width:48px;height:48px; border-radius:50%; background:var(--ink); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-lg); z-index:150; opacity:0; pointer-events:none; transform:translateY(10px); transition:all .35s var(--ease);}
+.totop.show{opacity:1; pointer-events:auto; transform:translateY(0);}
+
+/* AI chat bubble launcher */
+.chat-launcher{
+  position:fixed; bottom:26px; left:26px; z-index:150; display:flex; align-items:center; gap:12px;
+}
+.chat-launcher .cl-btn{
+  width:58px;height:58px;border-radius:50%; background:linear-gradient(135deg,var(--blue),var(--emerald)); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:24px; box-shadow:var(--shadow-blue);
+  position:relative; transition:transform .35s var(--ease);
+}
+.chat-launcher .cl-btn:hover{transform:scale(1.08);}
+.chat-launcher .cl-btn::before{
+  content:''; position:absolute; inset:-6px; border-radius:50%; border:2px solid rgba(37,99,235,.35);
+  animation:ripple 2.4s ease-out infinite;
+}
+@keyframes ripple{0%{transform:scale(.85); opacity:1;} 100%{transform:scale(1.5); opacity:0;}}
+.cl-tip{
+  background:var(--ink); color:#fff; font-size:12.5px; font-weight:600; padding:9px 14px; border-radius:12px;
+  opacity:0; transform:translateX(-8px); transition:all .3s var(--ease); pointer-events:none; white-space:nowrap;
+}
+.chat-launcher:hover .cl-tip{opacity:1; transform:translateX(0);}
+@media(max-width:640px){.cl-tip{display:none;} .chat-launcher{bottom:20px; left:20px;} .chat-launcher .cl-btn{width:50px;height:50px; font-size:20px;}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- ============================================================ NAV ============================================================ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner wrap" style="padding-left:14px; padding-right:14px;">
+    <a href="#top" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-10-9.3C.3 8 2 4 6 4c2 0 3.6 1.2 4.7 2.8L12 8.3l1.3-1.5C14.4 5.2 16 4 18 4c4 0 5.7 4 4 7.7C19.5 16.4 12 21 12 21z" fill="#fff"/></svg>
+      </span>
+      ProHealth <span style="color:var(--blue)">AI</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#specialists">Doctors</a>
+      <a href="#hospitals">Hospitals</a>
+      <a href="#queue">Queue</a>
+      <a href="#app">App</a>
+    </div>
+    <div class="nav-cta">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+      <a href="#chatInput" class="btn btn-primary" id="navTryAi">Try AI Assistant</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================ HERO ============================================================ -->
+<header class="hero" id="top">
+  <a id="main"></a>
+  <svg aria-hidden="true" viewBox="0 0 1240 400" preserveAspectRatio="xMidYMax slice" style="position:absolute; bottom:0; left:0; width:100%; height:220px; opacity:.05; pointer-events:none;">
+    <rect x="60" y="140" width="140" height="260" fill="var(--ink)"/>
+    <rect x="220" y="90" width="100" height="310" fill="var(--ink)"/>
+    <rect x="340" y="160" width="160" height="240" fill="var(--ink)"/>
+    <rect x="900" y="110" width="120" height="290" fill="var(--ink)"/>
+    <rect x="1040" y="170" width="150" height="230" fill="var(--ink)"/>
+    <rect x="365" y="185" width="18" height="18" fill="var(--white)"/><rect x="400" y="185" width="18" height="18" fill="var(--white)"/>
+    <rect x="365" y="220" width="18" height="18" fill="var(--white)"/><rect x="400" y="220" width="18" height="18" fill="var(--white)"/>
+    <rect x="365" y="255" width="18" height="18" fill="var(--white)"/><rect x="400" y="255" width="18" height="18" fill="var(--white)"/>
+    <rect x="270" y="140" width="4" height="26" fill="var(--emerald)"/><rect x="259" y="151" width="26" height="4" fill="var(--emerald)"/>
+  </svg>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span> AI Triage · Live in 50+ Hospitals</span>
+      <h1>AI-powered healthcare.<br>Find the <span class="accent">right doctor</span><br>before leaving home.</h1>
+      <p>Describe your symptoms in plain words. ProHealth's AI recommends the right specialist, books your appointment, and tracks your queue live — no waiting in long hospital lines.</p>
+      <ul class="hero-list">
+        <li><span class="tick">✓</span> AI matches symptoms to specialists in seconds</li>
+        <li><span class="tick">✓</span> Book appointments at 50+ hospitals online</li>
+        <li><span class="tick">✓</span> Track your live queue position from home</li>
+      </ul>
+      <div class="hero-actions">
+        <a href="#ai" class="btn btn-primary">Try AI Assistant →</a>
+        <a href="#specialists" class="btn btn-ghost">Book Appointment</a>
+      </div>
+      <div class="hero-trust">
+        <div class="avatars"><span></span><span></span><span></span><span></span></div>
+        Trusted by 250,000+ patients across Uzbekistan
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-status"><span>9:41</span><span>●●●●</span></div>
+          <div class="phone-app-header">
+            <div class="hi">Good morning</div>
+            <div class="name">Hi, Dilshod 👋</div>
+          </div>
+          <div class="phone-search">🔍 Describe your symptoms…</div>
+          <div class="phone-ai-card">
+            <div class="tag">AI Assistant</div>
+            <div class="q">"I have a headache and dizziness"</div>
+            <svg class="pulse-svg phone-pulseline" viewBox="0 0 260 24" fill="none"><path d="M0 12h50l8-9 10 18 8-14 6 5h178" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="phone-cards">
+            <div class="phone-doc"><div class="ava">NB</div><div class="meta"><b>Dr. Nodira Bekova</b><span>Neurologist · 2.1 km</span></div></div>
+            <div class="phone-doc"><div class="ava">AK</div><div class="meta"><b>Dr. Aziz Karimov</b><span>Therapist · 1.4 km</span></div></div>
+          </div>
+          <div class="phone-navbar"><span class="active"></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="float-chip chip-queue"><div class="ico" style="width:32px;height:32px;border-radius:10px;background:var(--sky-pale);display:flex;align-items:center;justify-content:center;">📊</div><div>Your queue<div class="n">#12</div></div></div>
+      <div class="float-chip chip-book"><div class="ico">📅</div><div>Appointment<br><span style="color:var(--ink-faint); font-weight:600;">Confirmed ✓</span></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================ STAT STRIP ============================================================ -->
+<section class="stat-strip">
+  <div class="wrap">
+    <div class="stat-cell reveal" data-count="50" data-suffix="+"><div class="num" data-target="50">0+</div><div class="lbl">Hospitals</div></div>
+    <div class="stat-cell reveal" data-count="1000" data-suffix="+"><div class="num" data-target="1000">0+</div><div class="lbl">Doctors</div></div>
+    <div class="stat-cell reveal" data-count="250" data-suffix="K+"><div class="num" data-target="250" data-ksuffix="K+">0K+</div><div class="lbl">Appointments</div></div>
+    <div class="stat-cell reveal" data-count="99" data-suffix="%"><div class="num" data-target="99" data-percent="1">0%</div><div class="lbl">Patient Satisfaction</div></div>
+  </div>
+</section>
+
+<!-- ============================================================ FEATURES ============================================================ -->
+<section class="section-pad" id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> Platform</span>
+      <h2 style="margin-top:16px;">Everything between "it hurts" and "I'm seen"</h2>
+      <p>Four tools that replace hallway guesswork and waiting-room lines with a clear, guided path to care.</p>
+    </div>
+    <div class="feat-grid reveal-stagger">
+      <div class="feat-card">
+        <div class="feat-ico b1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M9 12v2M15 12v2"/></svg></div>
+        <h3>AI Medical Assistant</h3>
+        <p>Describe symptoms in your own words — the AI recommends the correct specialist in seconds, not hours.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico b3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M14 9h1M14 13h1M10 21v-4a2 2 0 0 1 4 0v4"/></svg></div>
+        <h3>Smart Hospital Finder</h3>
+        <p>Locate nearby hospitals and clinics ranked by distance, specialty coverage, and live availability.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico b2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></div>
+        <h3>Online Appointment</h3>
+        <p>Pick a specialist, choose a time slot, and confirm your visit — all from your couch, in under a minute.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico b4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18M7 15l3-4 3 3 5-7"/></svg></div>
+        <h3>Live Queue Tracking</h3>
+        <p>Watch your queue number move in real time and arrive exactly when it's your turn — not a minute earlier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ HOW IT WORKS ============================================================ -->
+<section class="section-pad" id="how" style="background:var(--fog);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> Process</span>
+      <h2 style="margin-top:16px;">Seven steps, traced like a heartbeat</h2>
+      <p>From opening the app to walking into the exam room — one continuous line, no dead time in between.</p>
+    </div>
+    <div class="timeline-wrap reveal">
+      <div class="timeline-track">
+        <div class="timeline" id="timeline">
+          <div class="tl-step"><div class="tl-dot">1</div><h4>Open the app</h4><p>Launch ProHealth from your phone, anywhere.</p></div>
+          <div class="tl-step"><div class="tl-dot">2</div><h4>Describe symptoms</h4><p>Type or speak what's bothering you, in plain words.</p></div>
+          <div class="tl-step"><div class="tl-dot">3</div><h4>AI analyzes</h4><p>The assistant reads your complaint in seconds.</p></div>
+          <div class="tl-step"><div class="tl-dot">4</div><h4>Specialists appear</h4><p>See a ranked list of the right doctors for you.</p></div>
+          <div class="tl-step"><div class="tl-dot">5</div><h4>Book appointment</h4><p>Pick a time slot and confirm instantly.</p></div>
+          <div class="tl-step"><div class="tl-dot">6</div><h4>Track your queue</h4><p>Watch your position update live, from home.</p></div>
+          <div class="tl-step"><div class="tl-dot">7</div><h4>Visit, on time</h4><p>Arrive exactly when it's your turn. No lines.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ AI SECTION ============================================================ -->
+<section class="section-pad" id="ai">
+  <div class="wrap">
+    <div class="ai-section reveal">
+      <div class="ai-grid">
+        <div class="ai-copy">
+          <span class="eyebrow"><span class="dot"></span> AI Assistant</span>
+          <h2>The same AI your app runs — now in your browser</h2>
+          <p>ProHealth's assistant asks the right follow-up questions, then narrows a symptom down to the specialists most likely to help. Try it — type a real symptom below.</p>
+          <a href="#chatInput" class="btn btn-primary" id="scrollToChat">Try AI Assistant →</a>
+        </div>
+        <div class="chat-card">
+          <div class="chat-head">
+            <span class="dotpulse"></span><span>ProHealth AI · online</span>
+            <button type="button" class="chat-reset" id="chatReset" aria-label="Reset conversation">Reset</button>
+          </div>
+          <div class="chat-body" id="chatBody">
+            <div class="msg ai"><div class="ava">🤖</div><div class="bubble">Hello 👋 What symptoms are bothering you today?</div></div>
+            <div class="msg user"><div class="ava">🙂</div><div class="bubble">I have frequent headaches and dizziness.</div></div>
+            <div class="msg ai"><div class="ava">🤖</div><div class="bubble">Based on your symptoms, you should consult:
+              <div class="rec-cards">
+                <span class="rec-chip"><span class="dot2"></span> Neurologist</span>
+                <span class="rec-chip"><span class="dot2"></span> General Therapist</span>
+                <span class="rec-chip"><span class="dot2"></span> Cardiologist</span>
+              </div>
+            </div></div>
+          </div>
+          <div class="chat-suggestions" id="chatSuggestions">
+            <button type="button" class="sugg-chip" data-text="I have a sore throat and fever">🤒 Sore throat + fever</button>
+            <button type="button" class="sugg-chip" data-text="My knee hurts after running">🦴 Joint pain</button>
+            <button type="button" class="sugg-chip" data-text="I have a persistent cough and can't sleep">🫁 Cough</button>
+            <button type="button" class="sugg-chip" data-text="I have a skin rash and itching">🩹 Skin rash</button>
+          </div>
+          <form class="chat-input" id="chatForm" autocomplete="off">
+            <input type="text" id="chatInput" placeholder="Describe your symptoms…" aria-label="Describe your symptoms" maxlength="200">
+            <button type="submit" aria-label="Send">➤</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SPECIALISTS ============================================================ -->
+<section class="section-pad" id="specialists">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> Specialists</span>
+      <h2 style="margin-top:16px;">Doctors matched to what you told the AI</h2>
+      <p>Every specialist is verified, rated by real patients, and bookable in two taps.</p>
+    </div>
+    <div class="doc-grid reveal-stagger">
+      <div class="doc-card">
+        <div class="doc-photo" style="background:linear-gradient(135deg,#DBEAFE,#EFF6FF);"><div class="mono" style="background:linear-gradient(135deg,var(--blue),#3B82F6);">NB</div><div class="rate">⭐ 4.9</div></div>
+        <div class="doc-body">
+          <h4>Dr. Nodira Bekova</h4>
+          <div class="spec">Neurologist</div>
+          <div class="doc-meta"><span>🎓 12 years experience</span><span>🏥 Tashkent City Clinic</span></div>
+          <div class="doc-fee">150,000 UZS <small>/ visit</small></div>
+          <button class="doc-btn">Book Online</button>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-photo" style="background:linear-gradient(135deg,#D1FAE5,#ECFDF5);"><div class="mono" style="background:linear-gradient(135deg,var(--emerald),#34D399);">AK</div><div class="rate">⭐ 4.8</div></div>
+        <div class="doc-body">
+          <h4>Dr. Aziz Karimov</h4>
+          <div class="spec">General Therapist</div>
+          <div class="doc-meta"><span>🎓 8 years experience</span><span>🏥 Republican Hospital</span></div>
+          <div class="doc-fee">100,000 UZS <small>/ visit</small></div>
+          <button class="doc-btn">Book Online</button>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-photo" style="background:linear-gradient(135deg,#FEF3C7,#FFFBEB);"><div class="mono" style="background:linear-gradient(135deg,#F59E0B,#FBBF24);">SM</div><div class="rate">⭐ 5.0</div></div>
+        <div class="doc-body">
+          <h4>Dr. Sevara Mirzayeva</h4>
+          <div class="spec">Cardiologist</div>
+          <div class="doc-meta"><span>🎓 15 years experience</span><span>🏥 Central Heart Institute</span></div>
+          <div class="doc-fee">220,000 UZS <small>/ visit</small></div>
+          <button class="doc-btn">Book Online</button>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-photo" style="background:linear-gradient(135deg,#E0E7FF,#EEF2FF);"><div class="mono" style="background:linear-gradient(135deg,#6366F1,#818CF8);">JT</div><div class="rate">⭐ 4.7</div></div>
+        <div class="doc-body">
+          <h4>Dr. Jasur Tosheva</h4>
+          <div class="spec">Pediatrician</div>
+          <div class="doc-meta"><span>🎓 10 years experience</span><span>🏥 Kokand Family Clinic</span></div>
+          <div class="doc-fee">90,000 UZS <small>/ visit</small></div>
+          <button class="doc-btn">Book Online</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ HOSPITALS ============================================================ -->
+<section class="section-pad" id="hospitals" style="background:var(--fog);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> Hospitals</span>
+      <h2 style="margin-top:16px;">Facilities near you, ranked by what matters</h2>
+      <p>Distance, department coverage, and real wait times — before you ever step outside.</p>
+    </div>
+    <div class="hosp-grid reveal-stagger">
+      <div class="hosp-card">
+        <div class="hosp-top"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7.5-4.6-10-9.3C.3 8 2 4 6 4c2 0 3.6 1.2 4.7 2.8L12 8.3l1.3-1.5C14.4 5.2 16 4 18 4c4 0 5.7 4 4 7.7C19.5 16.4 12 21 12 21z"/></svg><span class="badge">🟢 Emergency 24/7</span></div>
+        <div class="hosp-body">
+          <h4>Tashkent City Clinic</h4>
+          <div class="dist">📍 1.8 km away · Open until 22:00</div>
+          <div class="hosp-tags"><span>Neurology</span><span>Cardiology</span><span>Therapy</span></div>
+          <div class="hosp-row"><span class="rate">⭐ 4.8 <span style="color:var(--ink-faint); font-weight:500;">(2.1k)</span></span><span class="map">Map →</span></div>
+        </div>
+      </div>
+      <div class="hosp-card">
+        <div class="hosp-top"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7.5-4.6-10-9.3C.3 8 2 4 6 4c2 0 3.6 1.2 4.7 2.8L12 8.3l1.3-1.5C14.4 5.2 16 4 18 4c4 0 5.7 4 4 7.7C19.5 16.4 12 21 12 21z"/></svg><span class="badge">🟢 Emergency 24/7</span></div>
+        <div class="hosp-body">
+          <h4>Republican Hospital</h4>
+          <div class="dist">📍 3.4 km away · Open until 20:00</div>
+          <div class="hosp-tags"><span>General</span><span>Surgery</span><span>Pediatrics</span></div>
+          <div class="hosp-row"><span class="rate">⭐ 4.6 <span style="color:var(--ink-faint); font-weight:500;">(1.4k)</span></span><span class="map">Map →</span></div>
+        </div>
+      </div>
+      <div class="hosp-card">
+        <div class="hosp-top"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7.5-4.6-10-9.3C.3 8 2 4 6 4c2 0 3.6 1.2 4.7 2.8L12 8.3l1.3-1.5C14.4 5.2 16 4 18 4c4 0 5.7 4 4 7.7C19.5 16.4 12 21 12 21z"/></svg><span class="badge" style="background:rgba(245,158,11,.9);">🟡 Closes 18:00</span></div>
+        <div class="hosp-body">
+          <h4>Kokand Family Clinic</h4>
+          <div class="dist">📍 5.1 km away · Open until 18:00</div>
+          <div class="hosp-tags"><span>Family Medicine</span><span>Pediatrics</span></div>
+          <div class="hosp-row"><span class="rate">⭐ 4.9 <span style="color:var(--ink-faint); font-weight:500;">(890)</span></span><span class="map">Map →</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ QUEUE ============================================================ -->
+<section class="section-pad" id="queue">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> Live Queue</span>
+      <h2 style="margin-top:16px;">Watch your line move, without standing in it</h2>
+      <p>Your position updates in real time — leave home when the countdown says it's time.</p>
+    </div>
+    <div class="queue-panel reveal">
+      <div>
+        <div class="q-stat-row">
+          <div class="q-stat"><div class="lbl">Est. wait time</div><div class="val">18 min</div></div>
+          <div class="q-stat"><div class="lbl">People before you</div><div class="val green">7</div></div>
+        </div>
+        <div class="q-bar-track"><div class="q-bar-fill" id="qbar"></div></div>
+        <div class="q-bar-labels"><span>Now serving #5</span><span>Your turn #12</span></div>
+      </div>
+      <div class="q-number-card">
+        <div class="tag">Your queue number</div>
+        <div class="big">#12</div>
+        <div class="sub">Dr. Nodira Bekova · Room 304</div>
+        <div class="q-live"><span class="dotpulse"></span> Live updating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ MOBILE APP ============================================================ -->
+<section class="section-pad" id="app" style="background:var(--fog);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> Mobile App</span>
+      <h2 style="margin-top:16px;">Every screen, built for one continuous journey</h2>
+      <p>Swipe through the app that powers the whole experience — login to profile.</p>
+    </div>
+    <div class="app-showcase reveal">
+      <div class="app-track">
+        <div class="mini-phone-wrap"><div class="mini-phone"><div class="mini-screen ms-login"><div class="logoc">🩺</div><b style="font-size:13px;">Welcome to ProHealth</b><div class="field">Phone number</div><div class="field" style="background:#fff; color:var(--blue); font-weight:700;">Continue</div></div></div><div class="mini-label">Login</div></div>
+        <div class="mini-phone-wrap"><div class="mini-phone"><div class="mini-screen ms-ai"><div class="mini-tophead">AI Assistant</div><div class="b">Hello 👋 What's bothering you?</div><div class="b u">Headache and dizziness</div><div class="b">Try: Neurologist, Therapist</div></div></div><div class="mini-label">AI Assistant</div></div>
+        <div class="mini-phone-wrap"><div class="mini-phone"><div class="mini-screen ms-doclist"><div class="mini-tophead" style="color:var(--ink);">Doctors near you</div><div style="padding:0 10px;"><div class="card"><div class="a"></div><div class="l"><div class="l1"></div><div class="l2"></div></div></div><div class="card"><div class="a" style="background:var(--blue);"></div><div class="l"><div class="l1"></div><div class="l2"></div></div></div><div class="card"><div class="a" style="background:#F59E0B;"></div><div class="l"><div class="l1"></div><div class="l2"></div></div></div></div></div></div><div class="mini-label">Doctor List</div></div>
+        <div class="mini-phone-wrap"><div class="mini-phone"><div class="mini-screen ms-book"><div class="mini-tophead" style="color:var(--ink);">Select a time</div><div style="padding:0 10px;"><div class="cal"><span></span><span></span><span class="sel"></span><span></span><span></span><span></span><span></span></div><div class="slot">10:00 AM</div><div class="slot sel">11:30 AM</div><div class="slot">2:00 PM</div></div></div></div><div class="mini-label">Appointment</div></div>
+        <div class="mini-phone-wrap"><div class="mini-phone"><div class="mini-screen ms-hosp"><div class="top"></div><div class="card">🏥 Tashkent City Clinic</div><div class="card">🏥 Republican Hospital</div><div class="card">🏥 Kokand Family Clinic</div></div></div><div class="mini-label">Hospitals</div></div>
+        <div class="mini-phone-wrap"><div class="mini-phone"><div class="mini-screen ms-queue"><div class="ql">Your queue number</div><div class="qn">#12</div><div class="ql">Now serving #5</div></div></div><div class="mini-label">Queue Tracking</div></div>
+        <div class="mini-phone-wrap"><div class="mini-phone"><div class="mini-screen ms-profile"><div class="pav"></div><div class="pl"></div><div class="pl s"></div><div class="row">📅 Appointments</div><div class="row">🩺 Medical history</div><div class="row">⚙️ Settings</div></div></div><div class="mini-label">Profile</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TESTIMONIALS ============================================================ -->
+<section class="section-pad" id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span> Testimonials</span>
+      <h2 style="margin-top:16px;">Patients who skipped the waiting room</h2>
+    </div>
+    <div class="testi-grid reveal-stagger">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"I described my symptoms at midnight and had a neurologist booked for 9am. Never stood in a single line."</p>
+        <div class="testi-who"><div class="ava" style="background:linear-gradient(135deg,var(--blue),var(--sky));">MR</div><div><b>Malika R.</b><span>Tashkent</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"The live queue tracker meant I left home 20 minutes before my slot instead of sitting in a waiting room for an hour."</p>
+        <div class="testi-who"><div class="ava" style="background:linear-gradient(135deg,var(--emerald),#34D399);">BS</div><div><b>Bekzod S.</b><span>Kokand</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"As a parent, the AI pointed me straight to a pediatrician instead of guessing which department to call first."</p>
+        <div class="testi-who"><div class="ava" style="background:linear-gradient(135deg,#F59E0B,#FBBF24);">DY</div><div><b>Dilnoza Y.</b><span>Samarkand</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ DOWNLOAD ============================================================ -->
+<section class="section-pad" id="download">
+  <div class="wrap">
+    <div class="dl-panel reveal">
+      <div class="dl-copy">
+        <h2>Take ProHealth with you</h2>
+        <p>Everything on this page lives in the app — book faster, track live, and get notified the moment your queue moves.</p>
+        <div class="dl-btns">
+          <a href="#" class="store-btn"><span>🍎</span><span class="txt"><small>Download on the</small><b>App Store</b></span></a>
+          <a href="#" class="store-btn"><span>▶️</span><span class="txt"><small>Get it on</small><b>Google Play</b></span></a>
+        </div>
+      </div>
+      <div class="qr-box">
+        <svg viewBox="0 0 100 100" width="100%"><rect width="100" height="100" fill="#fff"/>
+          <g fill="#0B1526">
+            <rect x="6" y="6" width="24" height="24"/><rect x="12" y="12" width="12" height="12" fill="#fff"/><rect x="16" y="16" width="4" height="4"/>
+            <rect x="70" y="6" width="24" height="24"/><rect x="76" y="12" width="12" height="12" fill="#fff"/><rect x="80" y="16" width="4" height="4"/>
+            <rect x="6" y="70" width="24" height="24"/><rect x="12" y="76" width="12" height="12" fill="#fff"/><rect x="16" y="80" width="4" height="4"/>
+            <rect x="40" y="6" width="6" height="6"/><rect x="50" y="6" width="6" height="6"/><rect x="40" y="16" width="6" height="6"/>
+            <rect x="40" y="40" width="6" height="6"/><rect x="50" y="40" width="6" height="6"/><rect x="60" y="40" width="6" height="6"/>
+            <rect x="40" y="50" width="6" height="6"/><rect x="70" y="50" width="6" height="6"/><rect x="80" y="50" width="6" height="6"/>
+            <rect x="40" y="60" width="6" height="6"/><rect x="60" y="60" width="6" height="6"/><rect x="88" y="60" width="6" height="6"/>
+            <rect x="40" y="70" width="6" height="6"/><rect x="50" y="80" width="6" height="6"/><rect x="70" y="80" width="6" height="6"/>
+            <rect x="40" y="88" width="6" height="6"/><rect x="60" y="88" width="6" height="6"/><rect x="80" y="70" width="6" height="6"/>
+          </g>
+        </svg>
+        <div class="cap">Scan to download</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FOOTER ============================================================ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-10-9.3C.3 8 2 4 6 4c2 0 3.6 1.2 4.7 2.8L12 8.3l1.3-1.5C14.4 5.2 16 4 18 4c4 0 5.7 4 4 7.7C19.5 16.4 12 21 12 21z" fill="#fff"/></svg></span>ProHealth AI</a>
+        <p>AI-powered healthcare that finds the right doctor, books the visit, and tracks the queue — before you ever leave home.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="Telegram">✈️</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+      <div class="foot-col"><h5>Product</h5><a href="#features">Features</a><a href="#how">How it works</a><a href="#app">Mobile App</a><a href="#download">Download</a></div>
+      <div class="foot-col"><h5>Care</h5><a href="#hospitals">Hospitals</a><a href="#specialists">Doctors</a><a href="#queue">Live Queue</a></div>
+      <div class="foot-col"><h5>Company</h5><a href="#">About</a><a href="#">Careers</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+      <div class="foot-col"><h5>Support</h5><a href="#">Help Center</a><a href="#">Contact</a><a href="#">Emergency</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ProHealth AI. All rights reserved.</span>
+      <span>Built for Tashkent, Kokand & beyond.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Scroll to top">↑</button>
+
+<div class="chat-launcher">
+  <span class="cl-tip">Ask the AI Assistant</span>
+  <a href="#ai" class="cl-btn" aria-label="Open AI Assistant">🤖</a>
+</div>
+
+<script>
+// dark mode toggle (in-memory only, respects system preference on load)
+const themeToggle = document.getElementById('themeToggle');
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+if(prefersDark){ document.body.classList.add('dark'); themeToggle.textContent = '☀️'; }
+themeToggle.addEventListener('click', ()=>{
+  const isDark = document.body.classList.toggle('dark');
+  themeToggle.textContent = isDark ? '☀️' : '🌙';
+});
+</script>
+
+<script>
+// ============================================================
+// ProHealth AI — functional symptom-to-specialist assistant
+// Client-side rule-based matcher: works fully offline, no API needed.
+// ============================================================
+(function(){
+  const KB = [
+    { specialist:'Neurologist', bookable:true, icon:'🧠',
+      keywords:['headache','migraine','dizziness','dizzy','numbness','tingling','seizure','memory loss','tremor','vertigo','faint','fainting'],
+      reason:'head, nerve, or balance-related symptoms' },
+    { specialist:'Cardiologist', bookable:true, icon:'❤️',
+      keywords:['chest pain','palpitations','heart racing','high blood pressure','irregular heartbeat','heart','blood pressure'],
+      reason:'symptoms that may be connected to your heart' },
+    { specialist:'General Therapist', bookable:true, icon:'🩺',
+      keywords:['fever','tired','fatigue','cold','flu','sore throat','body ache','weakness','chills','sick','unwell','malaise'],
+      reason:'general symptoms worth a first check-up' },
+    { specialist:'Pediatrician', bookable:true, icon:'🧸',
+      keywords:['child','baby','infant','toddler','kid','son','daughter'],
+      reason:'symptoms involving a child' },
+    { specialist:'Dermatologist', bookable:false, icon:'🧴',
+      keywords:['rash','skin','itching','itchy','acne','eczema','mole','hives','breakout'],
+      reason:'a skin-related symptom' },
+    { specialist:'Orthopedist', bookable:false, icon:'🦴',
+      keywords:['joint pain','back pain','knee','fracture','sprain','bone','muscle pain','shoulder pain','hip pain','ankle'],
+      reason:'joint, bone, or muscle pain' },
+    { specialist:'ENT Specialist', bookable:false, icon:'👂',
+      keywords:['ear pain','sinus','hearing loss','nose bleed','tonsil','ear ache','stuffy nose','earache'],
+      reason:'an ear, nose, or throat symptom' },
+    { specialist:'Gastroenterologist', bookable:false, icon:'🍽️',
+      keywords:['stomach pain','nausea','vomiting','diarrhea','constipation','bloating','stomach ache','indigestion','heartburn'],
+      reason:'a digestive symptom' },
+    { specialist:'Psychiatrist', bookable:false, icon:'💭',
+      keywords:['anxiety','depression','stress','insomnia','panic','sleep problems','cant sleep',"can't sleep",'mood','overwhelmed'],
+      reason:'something affecting your mood or sleep' },
+    { specialist:'Ophthalmologist', bookable:false, icon:'👁️',
+      keywords:['eye pain','blurry vision','red eye','vision loss','eye','eyesight'],
+      reason:'an eye or vision symptom' },
+    { specialist:'Pulmonologist', bookable:false, icon:'🫁',
+      keywords:['cough','wheezing','breathing problem','asthma','chest tightness','shortness of breath'],
+      reason:'a breathing or lung-related symptom' },
+    { specialist:'Gynecologist', bookable:false, icon:'🌸',
+      keywords:['menstrual','period pain','pregnancy','pelvic pain','cramps'],
+      reason:'a symptom related to reproductive health' },
+    { specialist:'Dentist', bookable:false, icon:'🦷',
+      keywords:['tooth pain','toothache','gum','tooth','teeth'],
+      reason:'a dental symptom' },
+    { specialist:'Allergist', bookable:false, icon:'🌿',
+      keywords:['allergy','allergic reaction','swelling','hay fever','pollen'],
+      reason:'a possible allergic reaction' },
+  ];
+
+  const EMERGENCY = ['chest pain and cant breathe','cant breathe','can\'t breathe','difficulty breathing','severe bleeding','heart attack','stroke','unconscious','suicidal','suicide','overdose','not breathing','coughing blood'];
+
+  function normalize(str){ return str.toLowerCase().replace(/['’]/g,"'").trim(); }
+
+  function detectEmergency(text){
+    return EMERGENCY.some(k => text.includes(k));
+  }
+
+  function matchSpecialists(text){
+    const scored = KB.map(entry=>{
+      const score = entry.keywords.reduce((acc,kw)=> acc + (text.includes(kw) ? 1 : 0), 0);
+      return {...entry, score};
+    }).filter(e=>e.score>0);
+    scored.sort((a,b)=> b.score - a.score);
+    return scored.slice(0,3);
+  }
+
+  const chatBody = document.getElementById('chatBody');
+  const chatForm = document.getElementById('chatForm');
+  const chatInput = document.getElementById('chatInput');
+  const chatSend = chatForm.querySelector('button[type="submit"]');
+  const chatReset = document.getElementById('chatReset');
+  const chatSuggestions = document.getElementById('chatSuggestions');
+
+  function scrollChatToBottom(){
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+
+  function addMessage(role, html){
+    const wrap = document.createElement('div');
+    wrap.className = 'msg ' + role;
+    wrap.innerHTML = `<div class="ava">${role==='user' ? '🙂' : '🤖'}</div><div class="bubble">${html}</div>`;
+    chatBody.appendChild(wrap);
+    scrollChatToBottom();
+    return wrap;
+  }
+
+  function addTyping(){
+    const wrap = document.createElement('div');
+    wrap.className = 'msg ai';
+    wrap.id = 'typingIndicator';
+    wrap.innerHTML = `<div class="ava">🤖</div><div class="bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+    chatBody.appendChild(wrap);
+    scrollChatToBottom();
+  }
+
+  function removeTyping(){
+    const el = document.getElementById('typingIndicator');
+    if(el) el.remove();
+  }
+
+  function respondTo(rawText){
+    const text = normalize(rawText);
+
+    if(detectEmergency(text)){
+      const wrap = document.createElement('div');
+      wrap.className = 'msg ai urgent';
+      wrap.innerHTML = `<div class="ava">⚠️</div><div class="bubble">This sounds like it could be a medical emergency. Please call <strong>103</strong> (Uzbekistan emergency services) or go to your nearest ER right now — don't wait for an online appointment.<br><br>The nearest 24/7 emergency hospitals are listed below.</div>`;
+      chatBody.appendChild(wrap);
+      scrollChatToBottom();
+      return;
+    }
+
+    const matches = matchSpecialists(text);
+
+    if(matches.length === 0){
+      addMessage('ai', `I couldn't quite match that to a specialist yet. Could you add a bit more detail — for example where it hurts, or how long it's lasted? Or try one of the quick options below.`);
+      return;
+    }
+
+    const primary = matches[0];
+    let html = `Based on what you've described, this sounds like ${primary.reason}. You should consult:<div class="rec-cards">`;
+    matches.forEach(m=>{
+      html += `<span class="rec-chip" data-specialist="${m.specialist}" data-bookable="${m.bookable}"><span class="dot2"></span> ${m.icon} ${m.specialist}</span>`;
+    });
+    html += `</div>`;
+    const wrap = addMessage('ai', html);
+
+    wrap.querySelectorAll('.rec-chip').forEach(chip=>{
+      chip.addEventListener('click', ()=>{
+        const bookable = chip.dataset.bookable === 'true';
+        const target = bookable ? document.getElementById('specialists') : document.getElementById('hospitals');
+        if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  }
+
+  function handleSend(text){
+    if(!text || !text.trim()) return;
+    addMessage('user', text.trim());
+    chatInput.value = '';
+    chatInput.disabled = true;
+    chatSend.disabled = true;
+    addTyping();
+    const delay = 700 + Math.random()*700;
+    setTimeout(()=>{
+      removeTyping();
+      respondTo(text);
+      chatInput.disabled = false;
+      chatSend.disabled = false;
+      chatInput.focus();
+    }, delay);
+  }
+
+  chatForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    handleSend(chatInput.value);
+  });
+
+  chatSuggestions.querySelectorAll('.sugg-chip').forEach(btn=>{
+    btn.addEventListener('click', ()=> handleSend(btn.dataset.text));
+  });
+
+  chatReset.addEventListener('click', ()=>{
+    chatBody.innerHTML = `
+      <div class="msg ai"><div class="ava">🤖</div><div class="bubble">Hello 👋 What symptoms are bothering you today?</div></div>
+    `;
+    chatInput.value = '';
+    chatInput.focus();
+  });
+
+  // "Try AI Assistant" CTAs focus the input after scrolling
+  ['navTryAi','scrollToChat'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el){
+      el.addEventListener('click', ()=>{
+        setTimeout(()=> chatInput.focus(), 500);
+      });
+    }
+  });
+})();
+</script>
+<script>
+// nav scroll state
+const nav = document.getElementById('nav');
+const totop = document.getElementById('totop');
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY;
+  nav.classList.toggle('scrolled', y > 20);
+  totop.classList.toggle('show', y > 800);
+}, {passive:true});
+totop.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+
+// reveal on scroll
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:.15});
+document.querySelectorAll('.reveal, .reveal-stagger').forEach(el=>io.observe(el));
+
+// animated counters
+function animateCount(el){
+  const target = parseInt(el.dataset.target,10);
+  const isPercent = el.dataset.percent;
+  const ksuffix = el.dataset.ksuffix;
+  let cur = 0;
+  const dur = 1500, start = performance.now();
+  function tick(now){
+    const p = Math.min((now-start)/dur, 1);
+    const eased = 1 - Math.pow(1-p, 3);
+    cur = Math.floor(eased * target);
+    el.textContent = ksuffix ? (cur + ksuffix) : (isPercent ? (cur + '%') : (cur + '+'));
+    if(p < 1) requestAnimationFrame(tick); else el.textContent = ksuffix ? (target+ksuffix) : (isPercent ? (target+'%') : (target+'+'));
+  }
+  requestAnimationFrame(tick);
+}
+const statIO = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const numEl = e.target.querySelector('.num');
+      if(numEl && !numEl.dataset.done){ numEl.dataset.done = '1'; animateCount(numEl); }
+      e.target.classList.add('in');
+    }
+  });
+}, {threshold:.4});
+document.querySelectorAll('.stat-cell').forEach(el=>statIO.observe(el));
+
+// queue bar fill + live number simulation
+const qbar = document.getElementById('qbar');
+const qIO = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ qbar.style.width = '58%'; qIO.disconnect(); }
+  });
+},{threshold:.4});
+qIO.observe(qbar);
+
+// timeline step highlight on scroll into view (sequential pulse)
+const tlSteps = document.querySelectorAll('.tl-step');
+let tlIndex = 0;
+const tlIO = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      tlSteps.forEach((s,i)=> setTimeout(()=> s.classList.add('on'), i*140));
+      tlIO.disconnect();
+    }
+  });
+},{threshold:.3});
+if(tlSteps.length) tlIO.observe(document.getElementById('timeline'));
+
+// smooth in-page nav links close (mobile no-op safe)
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', function(ev){
+    const id = this.getAttribute('href');
+    if(id.length>1){
+      const target = document.querySelector(id);
+      if(target){ ev.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    }
+  });
+});
+</script>
+</body>
+</html>
